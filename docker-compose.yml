@@ -1,21 +1,21 @@
 services:
-wud:
-image: getwud/wud:8.2.2
-container_name: wud
-ports:
-- "3000:3000"
-volumes:
-- /var/run/docker.sock:/var/run/docker.sock:ro
-- ./demo/docker-compose.yml:/compose/demo.yml
-- ./data/wud-store:/store
-environment:
-- TZ=Europe/Amsterdam
-- WUD_LOG_LEVEL=info
-- WUD_TRIGGER_DOCKERCOMPOSE_DEMO_FILE=/compose/demo.yml
-- WUD_TRIGGER_DOCKERCOMPOSE_DEMO_THRESHOLD=minor
-- WUD_TRIGGER_DOCKERCOMPOSE_DEMO_PRUNE=true
-- WUD_TRIGGER_DOCKERCOMPOSE_DEMO_AUTO=true
+  wud:
+    image: getwud/wud:8.2.2
+    container_name: wud
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./demo/docker-compose.yml:/compose/demo.yml
+      - ./data/wud-store:/store
+    environment:
+      - TZ=Europe/Amsterdam
+      - WUD_LOG_LEVEL=info
+      - WUD_TRIGGER_DOCKERCOMPOSE_DEMO_FILE=/compose/demo.yml
+      - WUD_TRIGGER_DOCKERCOMPOSE_DEMO_THRESHOLD=minor
+      - WUD_TRIGGER_DOCKERCOMPOSE_DEMO_PRUNE=true
+      - WUD_TRIGGER_DOCKERCOMPOSE_DEMO_AUTO=true
 
-security_opt:
-- no-new-privileges=true
-read_only: true
+    security_opt:
+      - no-new-privileges=true
+    read_only: true
